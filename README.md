@@ -1,6 +1,6 @@
 # Legion Game Filter
 
-[**下载 Legion 游戏滤镜 2.0 APK**](https://github.com/qiu910880/LegionGameFilter/releases/download/v2.0/LegionGameFilter-2.0.apk)　·　[版本说明](https://github.com/qiu910880/LegionGameFilter/releases/tag/v2.0)　·　[源码](https://github.com/qiu910880/LegionGameFilter/tree/v2.0)
+[**下载 Legion 游戏滤镜 2.0 APK**](https://github.com/qiu910880/LegionGameFilter/releases/download/v2.0/LegionGameFilter-2.0.apk)　·　[版本说明](https://github.com/qiu910880/LegionGameFilter/releases/tag/v2.0)
 
 给拯救者 Y700 四代做的游戏滤镜开关，免 Root，使用 Shizuku 调用联想自带的游戏滤镜
 
