@@ -16,7 +16,7 @@
 | 机型 | 拯救者 Y700 四代，TB322FC |
 | 系统 | Android 17，ZUI 18.5 |
 | 固件 | TB322FC_CN_OPEN_USER_Q00041.1_A17_ZUXOS_2.5.10.031_ST_261126 |
-| 权限 | [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/) 调试模式，UID 2000 |
+| 权限 | [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/)|
 
 不需要 Root、悬浮窗或录屏权限
 
@@ -57,29 +57,6 @@
 
 联想的显示接口会随固件变化，适配新版本前需要重新核对接口和预设编号，请保留版本检查
 
-## 从源码安装
-
-准备 JDK 17 或更高版本、Android SDK Platform 37 和 Build Tools 36，Windows 下建议把项目放在纯英文路径，避免 AIDL 编译报错
-
-先下载 [2.0 源码压缩包](https://github.com/qiu910880/LegionGameFilter/archive/refs/tags/v2.0.zip) 并解压，主分支只放这份说明
-
-用 Android Studio 打开解压后的项目目录，等 Gradle 同步完成后连接平板运行，或在根目录执行以下命令
-
-Windows PowerShell
-
-~~~powershell
-.\gradlew.bat assembleDebug
-adb install -r build/outputs/apk/debug/LegionGameFilter-debug.apk
-~~~
-
-macOS 或 Linux
-
-~~~sh
-sh gradlew assembleDebug
-adb install -r build/outputs/apk/debug/LegionGameFilter-debug.apk
-~~~
-
-自行编译的调试包使用本机签名，如果与已安装的版本签名不同，Android 会拒绝覆盖安装
 
 ## 免责声明
 本项目为个人开发的开源工具，与联想官方无关，仅供学习交流使用
