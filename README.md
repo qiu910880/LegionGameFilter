@@ -1,10 +1,12 @@
 # Legion Game Filter
 
-给拯救者 Y700 四代做的游戏滤镜开关
+[**下载 Legion 游戏滤镜 2.0 APK**](https://github.com/qiu910880/LegionGameFilter/releases/download/v2.0/LegionGameFilter-2.0.apk)　·　[版本说明](https://github.com/qiu910880/LegionGameFilter/releases/tag/v2.0)　·　[源码](https://github.com/qiu910880/LegionGameFilter/tree/v2.0)
+
+给拯救者 Y700 四代做的游戏滤镜开关，免 Root，使用 Shizuku 调用联想自带的游戏滤镜
 
 想让画面更鲜艳，可以先试锐利，暗处看不清就试夜视，夜视会明显偏绿，看不惯可以随时切回原色
 
-![Y700 横屏截图，右侧选中了锐利，当前全屏仍为原色](docs/preview.png)
+![Y700 横屏截图，右侧选中了锐利，当前全屏仍为原色](https://raw.githubusercontent.com/qiu910880/LegionGameFilter/v2.0/docs/preview.png)
 
 图里右边的橙点表示正在预览，写着「生效中」的那一档才是屏幕当前用的滤镜
 
@@ -23,7 +25,7 @@
 
 ## 怎么用
 
-- 按下方步骤编译并安装 APK，用无线调试或电脑启动 Shizuku
+- 点上方链接下载安装 APK，用无线调试或电脑启动 Shizuku
 - 打开「Legion 游戏滤镜」，点「连接 Shizuku」并允许授权
 - 在山景上左右滑动，或者点右边的缩略图选一档，按住山景可以对比当前画面
 - 点「应用」后切到游戏，保留滤镜应用在后台
@@ -65,7 +67,9 @@
 
 准备 JDK 17 或更高版本、Android SDK Platform 37 和 Build Tools 36，Windows 下建议把项目放在纯英文路径，避免 AIDL 编译报错
 
-用 Android Studio 打开仓库根目录，等 Gradle 同步完成后连接平板运行，或在根目录执行以下命令
+先下载 [2.0 源码压缩包](https://github.com/qiu910880/LegionGameFilter/archive/refs/tags/v2.0.zip) 并解压，主分支只放这份说明
+
+用 Android Studio 打开解压后的项目目录，等 Gradle 同步完成后连接平板运行，或在根目录执行以下命令
 
 Windows PowerShell
 
@@ -85,14 +89,14 @@ adb install -r build/outputs/apk/debug/LegionGameFilter-debug.apk
 
 ## 实现
 
-[Main.kt](src/main/java/dev/legion/filter/Main.kt) 负责选择、预览和授权，[Dusk.kt](src/main/java/dev/legion/filter/Dusk.kt) 用 Canvas 画出山景
+[Main.kt](https://github.com/qiu910880/LegionGameFilter/blob/v2.0/src/main/java/dev/legion/filter/Main.kt) 负责选择、预览和授权，[Dusk.kt](https://github.com/qiu910880/LegionGameFilter/blob/v2.0/src/main/java/dev/legion/filter/Dusk.kt) 用 Canvas 画出山景
 
-点应用后，[Worker.kt](src/main/java/dev/legion/filter/Worker.kt) 在 Shizuku 的 UserService 里调用联想 DisplayManager 的游戏滤镜接口，再读取 SurfaceFlinger 的颜色矩阵，核对是否切到了选中的档位
+点应用后，[Worker.kt](https://github.com/qiu910880/LegionGameFilter/blob/v2.0/src/main/java/dev/legion/filter/Worker.kt) 在 Shizuku 的 UserService 里调用联想 DisplayManager 的游戏滤镜接口，再读取 SurfaceFlinger 的颜色矩阵，核对是否切到了选中的档位
 
 接口只接收预设编号，不能单独调整饱和度、RGB 或 Gamma
 
 ## 许可
 
-项目代码采用 [GPL-3.0-only](LICENSE)，Gradle Wrapper 等第三方组件沿用各自的许可
+项目代码采用 [GPL-3.0-only](https://github.com/qiu910880/LegionGameFilter/blob/v2.0/LICENSE)，Gradle Wrapper 等第三方组件沿用各自的许可
 
 个人项目，与联想官方无关
